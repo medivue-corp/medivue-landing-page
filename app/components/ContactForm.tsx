@@ -15,7 +15,7 @@ export default function ContactForm() {
     const body = encodeURIComponent(`Full name: ${fullName}\nEmail: ${email}\n\n${message}`);
 
     setStatus("Opening your email app…");
-    window.location.href = `mailto:contact@medivue.com?subject=${subject}&body=${body}`;
+    window.location.href = `mailto:medivuecorporation@163.com?subject=${subject}&body=${body}`;
   };
 
   return (
@@ -33,7 +33,9 @@ export default function ContactForm() {
         <textarea id="contact-message" name="message" rows={5} required placeholder="Tell us what you would like to explore with Medivue." />
       </div>
       <div className="contact-form__footer">
-        <p aria-live="polite">{status || "We’ll prepare this message in your email app."}</p>
+        <p aria-live="polite">
+          {status || <a href="mailto:medivuecorporation@163.com">medivuecorporation@163.com</a>}
+        </p>
         <button className="button button--dark" type="submit">Send message <span aria-hidden="true">→</span></button>
       </div>
     </form>

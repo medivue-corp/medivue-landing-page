@@ -42,7 +42,7 @@ export default function SiteHeader() {
           </Link>
         ))}
       </nav>
-      <a className="header-cta" href="mailto:contact@medivue.com">Start a conversation <HeaderArrow /></a>
+      <a className="header-cta" href="mailto:medivuecorporation@163.com">Start a conversation <HeaderArrow /></a>
       <button
         className="menu-button"
         type="button"

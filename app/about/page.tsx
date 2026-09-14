@@ -135,7 +135,7 @@ export default function AboutPage() {
         <div className="section-shell footer__inner">
           <Image src="/brand_logo/logo-no-trademark-landscape.png" alt="Medivue" width={116} height={33} />
           <p>Connected rapid emergency assessment.</p>
-          <div><Link href="/">Home</Link><a href="mailto:contact@medivue.com">Contact</a><span>© 2026 Medivue</span></div>
+          <div><Link href="/">Home</Link><a href="mailto:medivuecorporation@163.com">Contact</a><span>© 2026 Medivue</span></div>
         </div>
       </footer>
     </div>
