@@ -1,7 +1,7 @@
 import Image from "next/image";
-import Link from "next/link";
 import ShaderBackground from "../components/ShaderBackground";
 import SiteHeader from "../components/SiteHeader";
+import SiteFooter from "../components/SiteFooter";
 import ContactForm from "../components/ContactForm";
 import AboutAnimations from "../components/AboutAnimations";
 import CurrentStage from "../components/CurrentStage";
@@ -131,13 +131,7 @@ export default function AboutPage() {
           </div>
         </section>
       </main>
-      <footer className="footer">
-        <div className="section-shell footer__inner">
-          <Image src="/brand_logo/logo-no-trademark-landscape.png" alt="Medivue" width={116} height={33} />
-          <p>Connected rapid emergency assessment.</p>
-          <div><Link href="/">Home</Link><a href="mailto:medivuecorporation@163.com">Contact</a><span>© 2026 Medivue</span></div>
-        </div>
-      </footer>
+      <SiteFooter />
     </div>
   );
 }

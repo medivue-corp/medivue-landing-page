@@ -3,46 +3,106 @@
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import { ArrowIcon, ChevronIcon } from "./icons";
+import { NOVA, NOVA_PRODUCTS, RESQ } from "../lib/products";
 
-const NAV_ITEMS = [
-  ["Why Medivue", "/#why"],
-  ["Platform", "/#platform"],
-  ["Device", "/#device"],
-  ["Partners", "/#partners"],
-  ["About Us", "/about"],
-] as const;
-
-function HeaderArrow() {
-  return (
-    <svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16">
-      <path d="M5 12h14m-5-5 5 5-5 5" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.8" />
-    </svg>
-  );
+/** Whether the page behind the header is dark or light, so the glass pills can switch their text colour. */
+function toneAt(header: HTMLElement): "dark" | "light" {
+  const behind = document.elementsFromPoint(window.innerWidth / 2, 44).find((el) => !header.contains(el));
+  for (let node = behind as HTMLElement | null; node; node = node.parentElement) {
+    if (node.matches(".signal-hero, .who")) return "dark";
+    const match = getComputedStyle(node).backgroundColor.match(/[\d.]+/g);
+    if (match && (match[3] === undefined || Number(match[3]) > 0.5)) {
+      const [r, g, b] = match.map(Number);
+      return (0.2126 * r + 0.7152 * g + 0.0722 * b) / 255 < 0.4 ? "dark" : "light";
+    }
+  }
+  return "light";
 }
 
 export default function SiteHeader() {
+  const headerRef = useRef<HTMLElement>(null);
   const [menuOpen, setMenuOpen] = useState(false);
+  const [productsOpen, setProductsOpen] = useState(false);
   const pathname = usePathname();
 
+  useEffect(() => {
+    const header = headerRef.current!;
+    let queued = 0;
+    const update = () => {
+      queued = 0;
+      header.dataset.tone = toneAt(header);
+    };
+    const request = () => {
+      if (!queued) queued = requestAnimationFrame(update);
+    };
+    update();
+    window.addEventListener("scroll", request, { passive: true });
+    window.addEventListener("resize", request);
+    return () => {
+      cancelAnimationFrame(queued);
+      window.removeEventListener("scroll", request);
+      window.removeEventListener("resize", request);
+    };
+  }, [pathname]);
+
+  const closeMenus = () => {
+    setMenuOpen(false);
+    setProductsOpen(false);
+  };
+
   return (
-    <header className="site-header">
+    <header ref={headerRef} className="site-header" data-tone="light">
       <Link className="brand" href="/" aria-label="Medivue home">
-        <Image src="/brand_logo/logo-no-trademark-landscape.png" alt="Medivue" width={146} height={42} preload />
+        <Image src="/brand_logo/logo-no-trademark-landscape.png" alt="Medivue" width={146} height={42} preload unoptimized />
       </Link>
       <nav className={`site-nav ${menuOpen ? "is-open" : ""}`} aria-label="Main navigation">
-        {NAV_ITEMS.map(([label, href]) => (
-          <Link
-            key={href}
-            href={href}
-            aria-current={pathname === "/about" && href === "/about" ? "page" : undefined}
-            onClick={() => setMenuOpen(false)}
+        <Link href="/" aria-current={pathname === "/" ? "page" : undefined} onClick={closeMenus}>Home</Link>
+
+        <div
+          className={`nav-dropdown ${productsOpen ? "is-open" : ""}`}
+          onMouseEnter={() => setProductsOpen(true)}
+          onMouseLeave={() => setProductsOpen(false)}
+          onBlur={(event) => {
+            if (!event.currentTarget.contains(event.relatedTarget)) setProductsOpen(false);
+          }}
+          onKeyDown={(event) => event.key === "Escape" && setProductsOpen(false)}
+        >
+          <button
+            className="nav-dropdown__trigger"
+            type="button"
+            aria-expanded={productsOpen}
+            aria-haspopup="true"
+            aria-controls="nav-products"
+            aria-current={pathname.startsWith("/resq") ? "page" : undefined}
+            onClick={() => setProductsOpen((value) => !value)}
           >
-            {label}
-          </Link>
-        ))}
+            Products <ChevronIcon />
+          </button>
+          <div className="nav-dropdown__panel" id="nav-products">
+            <Link className="nav-dropdown__item" href={RESQ.href} onClick={closeMenus}>
+              <strong>{RESQ.name}</strong>
+              <span>{RESQ.summary}</span>
+              <ArrowIcon />
+            </Link>
+            <div className="nav-dropdown__group">
+              <p className="nav-dropdown__label">{NOVA.name} <small>{NOVA.fullName}</small></p>
+              {NOVA_PRODUCTS.map((product) => (
+                <div className="nav-dropdown__item is-soon" key={product.name} aria-disabled="true">
+                  <strong>{product.name}</strong>
+                  <span>{product.summary}</span>
+                  <em>Coming soon</em>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+
+        <Link href="/about" aria-current={pathname === "/about" ? "page" : undefined} onClick={closeMenus}>About Us</Link>
+        <Link href="/#contact" onClick={closeMenus}>Contact Us</Link>
       </nav>
-      <a className="header-cta" href="mailto:medivuecorporation@163.com">Start a conversation <HeaderArrow /></a>
+      <a className="header-cta" href="mailto:medivuecorporation@163.com">Start a conversation <ArrowIcon /></a>
       <button
         className="menu-button"
         type="button"

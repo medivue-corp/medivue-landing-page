@@ -1,0 +1,19 @@
+import Image from "next/image";
+import Link from "next/link";
+
+export default function SiteFooter() {
+  return (
+    <footer className="footer">
+      <div className="section-shell footer__inner">
+        <Image src="/brand_logo/logo-no-trademark-landscape.png" alt="Medivue" width={104} height={30} unoptimized />
+        <p>The Future in You.</p>
+        <div>
+          <Link href="/resq">ResQ</Link>
+          <Link href="/about">About us</Link>
+          <a href="mailto:medivuecorporation@163.com">Contact</a>
+          <span>© 2026 Medivue</span>
+        </div>
+      </div>
+    </footer>
+  );
+}
