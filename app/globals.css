@@ -1025,3 +1025,8 @@ html[data-intro="skip"] .signal-hero__belief > p { animation-delay: .4s; }
   .dv__view img, .dv__glow, .dv__mark::after { animation: none; }
   .dv__view, .dv__parts li, .dv__part-text, .dv__part-text > p { transition: none; }
 }
+
+
+/* The Contact page: just the form, in the same gradient as the contact section on the other pages. */
+.contact-page__section { min-height: 100svh; padding-top: clamp(130px, 18svh, 170px); display: grid; align-content: center; }
+.contact-page .company-contact__wash { background: linear-gradient(90deg, rgba(245, 248, 242, .8), rgba(245, 248, 242, .42) 68%, rgba(245, 248, 242, .28)); }

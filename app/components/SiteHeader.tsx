@@ -8,6 +8,14 @@ import { ArrowIcon, ChevronIcon } from "./icons";
 import { NOVA, NOVA_PRODUCTS, RESQ } from "../lib/products";
 import { setIntroMode } from "../lib/intro";
 
+/** Where "Start a conversation" goes: the contact form of the page you are on. Other pages go to the Contact page. */
+const CONTACT_TARGETS: Record<string, string> = {
+  "/": "#contact",
+  "/resq": "#contact",
+  "/about": "#about-contact",
+  "/contact": "#contact",
+};
+
 /** Whether the page behind the header is dark or light, so the glass pills can switch their text colour. */
 function toneAt(header: HTMLElement): "dark" | "light" {
   const behind = document.elementsFromPoint(window.innerWidth / 2, 44).find((el) => !header.contains(el));
@@ -111,9 +119,9 @@ export default function SiteHeader() {
         </div>
 
         <Link href="/about" aria-current={pathname === "/about" ? "page" : undefined} onClick={closeMenus}>About Us</Link>
-        <Link href="/#contact" onClick={closeMenus}>Contact Us</Link>
+        <Link href="/contact" aria-current={pathname === "/contact" ? "page" : undefined} onClick={closeMenus}>Contact Us</Link>
       </nav>
-      <a className="header-cta" href="mailto:medivuecorporation@163.com">Start a conversation <ArrowIcon /></a>
+      <a className="header-cta" href={CONTACT_TARGETS[pathname] ?? "/contact"}>Start a conversation <ArrowIcon /></a>
       <button
         className="menu-button"
         type="button"

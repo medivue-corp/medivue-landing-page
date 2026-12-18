@@ -136,7 +136,7 @@ export default function ResQExperience() {
         >
           <div className="rq-hero__inner" id="top">
             <h1>
-              Every signal <em>survives the handoff.</em>
+              From the first touch <em>to the last handoff.</em>
             </h1>
             <p className="rq-hero__copy">ResQ turns the first assessment into one continuous emergency record.</p>
             <div className="rq-hero__actions">

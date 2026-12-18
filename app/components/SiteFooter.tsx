@@ -10,7 +10,7 @@ export default function SiteFooter() {
         <div>
           <Link href="/resq">ResQ</Link>
           <Link href="/about">About us</Link>
-          <a href="mailto:medivuecorporation@163.com">Contact</a>
+          <Link href="/contact">Contact</Link>
           <span>© 2026 Medivue</span>
         </div>
       </div>
