@@ -12,7 +12,7 @@ import { setIntroMode } from "../lib/intro";
 const CONTACT_TARGETS: Record<string, string> = {
   "/": "#contact",
   "/resq": "#contact",
-  "/about": "#about-contact",
+ 
   "/contact": "#contact",
 };
 
