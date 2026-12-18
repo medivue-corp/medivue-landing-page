@@ -8,6 +8,8 @@ export type Founder = {
   name: string;
   role: string;
   school?: string;
+  /** Personal site; the name links to it when present. */
+  href?: string;
   objectPosition: string;
 };
 
@@ -59,7 +61,16 @@ export default function TeamShowcase({ members }: { members: Founder[] }) {
           >
             <span className="tsh__marker" aria-hidden="true" />
             <div>
-              <h3>{member.name}</h3>
+              <h3>
+                {member.href ? (
+                  <a className="tsh__link" href={member.href} target="_blank" rel="noopener noreferrer">
+                    {member.name}
+                    <span className="sr-only"> (opens in a new tab)</span>
+                  </a>
+                ) : (
+                  member.name
+                )}
+              </h3>
               <p className="tsh__role">{member.role}</p>
               {member.school ? <p className="tsh__school">{member.school}</p> : null}
             </div>

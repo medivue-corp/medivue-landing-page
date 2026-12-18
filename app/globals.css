@@ -344,6 +344,8 @@ img { max-width: 100%; }
 .about-team--dark .tsh__list li[data-state="active"] .tsh__marker { background: #74ca93; }
 .about-team--dark .tsh__list h3 { color: rgba(240,248,244,.78); }
 .about-team--dark .tsh__list li[data-state="active"] h3 { color: #fff; }
+.tsh__link { display: inline; color: inherit; text-decoration: none; background: linear-gradient(currentColor, currentColor) 0 100% / 0 1.5px no-repeat; transition: background-size 280ms var(--ease-out); }
+.tsh__link:hover, .tsh__link:focus-visible { background-size: 100% 1.5px; }
 .about-team--dark .tsh__role { color: #74ca93; }
 .about-team--dark .tsh__school { color: #98a69f; }
 .about-team__heading { display: flex; flex-direction: column; align-items: center; text-align: center; }
@@ -1128,3 +1130,5 @@ html[data-intro="skip"] .signal-hero__belief > p { animation-delay: .4s; }
   .about-hero__marquee { overflow-x: auto; }
   .about-hero__marquee-track { animation: none; }
 }
+
+.sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }

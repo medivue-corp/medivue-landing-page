@@ -10,19 +10,22 @@ const TEAM = [
   {
     image: "/about/founders/elina.webp",
     name: "Elina Sakina Haider",
-    role: "Chief Executive Officer & Co-Founder",
+    href: "https://www.linkedin.com/in/elina-haider-799140195/",
+    role: "Co-Founder & Business Lead",
     objectPosition: "center top",
   },
   {
     image: "/about/founders/prima.webp",
     name: "Prima Wijayakusuma",
-    role: "Chief Innovation Officer & Co-Founder",
+    href: "https://primawijayakusuma.vercel.app/",
+    role: "Co-Founder & Hardware Development Lead",
     objectPosition: "center 10%",
   },
   {
     image: "/about/founders/angeline.webp",
     name: "Angeline Mary Marchella",
-    role: "Chief Technology Officer & Co-Founder",
+    href: "https://angelinemarym.vercel.app/",
+    role: "Co-Founder & Software Development Lead",
     objectPosition: "center top",
   },
 ];
