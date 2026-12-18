@@ -179,8 +179,8 @@ export default function ResQExperience() {
           <ShaderBackground className="company-contact__shader" />
           <div className="company-contact__wash" aria-hidden="true" />
           <div className="section-shell">
-            <p className="eyebrow" data-reveal>Rapid insight. Better outcomes.</p>
-            <h2 data-reveal>Make the first assessment count all the way through.</h2>
+            <p className="eyebrow" data-reveal>Contact Us</p>
+            <h2 data-reveal>Using innovation to build health technology to solve real human problems.</h2>
             <div data-reveal>
               <ContactForm />
             </div>

@@ -4,33 +4,35 @@ import Image from "next/image";
 import { useEffect, useRef } from "react";
 import ShaderBackground from "../ShaderBackground";
 
-/* The five memory photos, repeated to fill the stream for now. */
+/* The memory photos; the 12 floating slots reuse the first few until there are enough. */
 const SOURCES = [
   { src: "/about/memories/6-aboutus.webp", w: 900, h: 1201, alt: "The Medivue team together" },
   { src: "/about/memories/1-aboutus.webp", w: 900, h: 675, alt: "The Medivue team at work" },
   { src: "/about/memories/3-aboutus.webp", w: 900, h: 675, alt: "A moment from the Medivue journey" },
   { src: "/about/memories/5-aboutus.webp", w: 900, h: 676, alt: "Medivue founders" },
   { src: "/about/memories/4-aboutus.webp", w: 900, h: 675, alt: "Behind the scenes at Medivue" },
+  { src: "/about/memories/7-aboutus.webp", w: 900, h: 600, alt: "The Medivue team on the road" },
+  { src: "/about/memories/8-aboutus.webp", w: 900, h: 1201, alt: "Medivue memories" },
 ];
 
 /* Fly-through: photos float at different depths around the heading inside a
    perspective stage. Scrolling pushes the camera forward, so they rush toward
    the viewer, grow, fade and clear the frame. x/y = centre (% of the stage),
-   w = width (vw), z = starting depth in px (negative = further away),
+   photo = index into SOURCES, w = width (vw), z = starting depth in px (negative = further away),
    o = resting opacity (far photos are paler, like Suna). */
 const SLOTS = [
-  { x: 9, y: 30, w: 13, z: 0, o: 1 },
-  { x: 22, y: 16, w: 10, z: -350, o: 0.45 },
-  { x: 38, y: 11, w: 9, z: -650, o: 0.3 },
-  { x: 62, y: 13, w: 10, z: -450, o: 0.4 },
-  { x: 80, y: 22, w: 12, z: -100, o: 0.85 },
-  { x: 92, y: 45, w: 10, z: -550, o: 0.3 },
-  { x: 88, y: 76, w: 14, z: 0, o: 1 },
-  { x: 68, y: 86, w: 10, z: -300, o: 0.5 },
-  { x: 46, y: 90, w: 9, z: -700, o: 0.3 },
-  { x: 26, y: 85, w: 11, z: -200, o: 0.65 },
-  { x: 8, y: 72, w: 12, z: -500, o: 0.4 },
-  { x: 3, y: 56, w: 8, z: -300, o: 0.55 },
+  { photo: 6, x: 9, y: 30, w: 13, z: 0, o: 1 },
+  { photo: 0, x: 22, y: 16, w: 10, z: -350, o: 0.45 },
+  { photo: 1, x: 38, y: 11, w: 9, z: -650, o: 0.3 },
+  { photo: 3, x: 62, y: 13, w: 10, z: -450, o: 0.4 },
+  { photo: 4, x: 80, y: 22, w: 12, z: -100, o: 0.85 },
+  { photo: 5, x: 92, y: 45, w: 10, z: -550, o: 0.3 },
+  { photo: 2, x: 88, y: 76, w: 14, z: 0, o: 1 },
+  { photo: 4, x: 68, y: 86, w: 10, z: -300, o: 0.5 },
+  { photo: 5, x: 46, y: 90, w: 9, z: -700, o: 0.3 },
+  { photo: 3, x: 26, y: 85, w: 11, z: -200, o: 0.65 },
+  { photo: 0, x: 8, y: 72, w: 12, z: -500, o: 0.4 },
+  { photo: 1, x: 3, y: 56, w: 8, z: -300, o: 0.55 },
 ];
 
 const Z_TRAVEL = 2000; // how far the camera pushes forward over the whole pin
@@ -87,7 +89,7 @@ export default function AboutHero() {
 
         <div className="about-hero__photos">
           {SLOTS.map((slot, i) => {
-            const photo = SOURCES[i % SOURCES.length];
+            const photo = SOURCES[slot.photo];
             return (
               <figure
                 key={i}
