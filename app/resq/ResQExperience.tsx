@@ -7,6 +7,7 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import ShaderBackground from "../components/ShaderBackground";
 import ClinicalThread from "../components/resq/ClinicalThread";
 import DeviceShowcase from "../components/resq/DeviceShowcase";
+import UsageShowcase from "../components/resq/UsageShowcase";
 import PlatformShowcase from "../components/resq/PlatformShowcase";
 import ScrollGradientReveal from "../components/ui/scroll-gradient-reveal";
 import SiteHeader from "../components/SiteHeader";
@@ -174,6 +175,8 @@ export default function ResQExperience() {
         <PlatformShowcase />
 
         <DeviceShowcase />
+
+        <UsageShowcase />
 
         <section className="about-closing company-contact" id="contact" style={{ scrollMarginTop: 110 }}>
           <ShaderBackground className="company-contact__shader" />
