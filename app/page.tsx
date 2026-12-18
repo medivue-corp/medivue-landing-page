@@ -4,6 +4,7 @@ import SignalHero from "./components/hero/SignalHero";
 import WhoWeAreSection from "./components/who-we-are/WhoWeAreSection";
 import SiteFooter from "./components/SiteFooter";
 import SiteHeader from "./components/SiteHeader";
+import ShaderBackground from "./components/ShaderBackground";
 import ProductShowcase from "./components/products/ProductShowcase";
 
 export default function HomePage() {
@@ -18,7 +19,9 @@ export default function HomePage() {
 
         <ProductShowcase />
 
-        <section className="about-closing" id="contact" style={{ scrollMarginTop: 110 }}>
+        <section className="about-closing company-contact" id="contact" style={{ scrollMarginTop: 110 }}>
+          <ShaderBackground className="company-contact__shader" />
+          <div className="company-contact__wash" aria-hidden="true" />
           <div className="section-shell">
             <p className="eyebrow" data-reveal>Contact us</p>
             <h2 data-reveal>

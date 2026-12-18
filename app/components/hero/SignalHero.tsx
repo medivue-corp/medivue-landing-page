@@ -1,8 +1,11 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useRef } from "react";
+import Link from "next/link";
+import { useEffect, useRef, useSyncExternalStore } from "react";
+import { ArrowIcon } from "../icons";
 import touch from "../../../public/generated/hero-background.webp";
+import { isIntroPlaying, markIntroSeen, setIntroMode, subscribeIntro } from "../../lib/intro";
 import EnergyField from "./EnergyField";
 import OrbBackground from "./OrbBackground";
 
@@ -13,10 +16,12 @@ const smooth = (t: number) => t * t * (3 - 2 * t);
 const OPEN_SHARE = 0.85;
 
 /**
- * Hero: a field of electric impulses flows toward the centre, where the wordmark "Medivue" sits with the dot of
- * its "i" set apart as a circle. Scrolling opens that dot until it fills the screen with a photograph and what Medivue believes.
+ * Home hero. In its intro form, a field of electric impulses flows toward the wordmark "Medivue", where the dot of
+ * the "i" is set apart as a circle; scrolling opens that dot until it fills the screen with a photograph and what
+ * Medivue believes. Otherwise (see lib/intro.ts) it is just the photograph and the lettering.
  */
 export default function SignalHero() {
+  const playing = useSyncExternalStore(subscribeIntro, isIntroPlaying, () => true);
   const hostRef = useRef<HTMLElement>(null);
   const frameRef = useRef<HTMLDivElement>(null);
   const copyRef = useRef<HTMLDivElement>(null);
@@ -24,8 +29,14 @@ export default function SignalHero() {
   const layerRef = useRef<HTMLDivElement>(null);
   const photoRef = useRef<HTMLImageElement>(null);
 
+  // Once the home page has opened, this browser session has seen the intro. With reduced motion it is never played.
   useEffect(() => {
-    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    markIntroSeen();
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) setIntroMode("skip");
+  }, []);
+
+  useEffect(() => {
+    if (!playing) return;
 
     const host = hostRef.current!;
     const frame = frameRef.current!;
@@ -86,8 +97,15 @@ export default function SignalHero() {
       cancelAnimationFrame(queued);
       window.removeEventListener("scroll", request);
       window.removeEventListener("resize", request);
+      // Back to a plain photograph if the intro is switched off.
+      layer.style.clipPath = "";
+      photo.style.transform = "";
+      photo.style.transformOrigin = "";
+      copy.style.opacity = "";
+      delete layer.dataset.arrived;
+      delete host.dataset.arrived;
     };
-  }, []);
+  }, [playing]);
 
   return (
     <section ref={hostRef} className="signal-hero" data-arrived="false">
@@ -95,17 +113,17 @@ export default function SignalHero() {
         <OrbBackground className="signal-hero__orb" />
         <EnergyField targetRef={dotRef} className="signal-hero__field" />
 
-        <div ref={copyRef} className="signal-hero__copy">
-          <h1 aria-label="Medivue. The Future in You.">
-            <span className="signal-hero__wordmark" aria-hidden="true">
+        <div ref={copyRef} className="signal-hero__copy" aria-hidden="true">
+          <p className="signal-hero__title">
+            <span className="signal-hero__wordmark">
               Med
               <span className="signal-hero__i">
                 ı<span ref={dotRef} className="signal-hero__dot" />
               </span>
               vue
             </span>
-            <em aria-hidden="true">The Future in You.</em>
-          </h1>
+            <em>The Future in You.</em>
+          </p>
         </div>
 
         <div ref={layerRef} className="signal-hero__reveal" data-arrived="false" style={{ clipPath: "circle(0px at 50% 50%)" }}>
@@ -121,10 +139,11 @@ export default function SignalHero() {
           />
           <div className="signal-hero__shade" aria-hidden="true" />
           <div className="signal-hero__belief">
-            <h2>
+            <h1>
               <span>The future of healthcare</span> <span>begins with just one touch.</span>
-            </h2>
+            </h1>
             <p>Human-centric technology and innovations.</p>
+            <Link className="button button--light signal-hero__cta" href="/#contact">Start a conversation <ArrowIcon /></Link>
           </div>
         </div>
       </div>

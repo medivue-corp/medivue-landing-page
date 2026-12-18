@@ -6,12 +6,13 @@ import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { ArrowIcon, ChevronIcon } from "./icons";
 import { NOVA, NOVA_PRODUCTS, RESQ } from "../lib/products";
+import { setIntroMode } from "../lib/intro";
 
 /** Whether the page behind the header is dark or light, so the glass pills can switch their text colour. */
 function toneAt(header: HTMLElement): "dark" | "light" {
   const behind = document.elementsFromPoint(window.innerWidth / 2, 44).find((el) => !header.contains(el));
   for (let node = behind as HTMLElement | null; node; node = node.parentElement) {
-    if (node.matches(".signal-hero, .who")) return "dark";
+    if (node.matches(".signal-hero, .who, [data-tone-dark=\"true\"]")) return "dark";
     const match = getComputedStyle(node).backgroundColor.match(/[\d.]+/g);
     if (match && (match[3] === undefined || Number(match[3]) > 0.5)) {
       const [r, g, b] = match.map(Number);
@@ -47,6 +48,11 @@ export default function SiteHeader() {
     };
   }, [pathname]);
 
+  // Leaving the home page ends the intro: coming back through a link shows the plain photograph.
+  useEffect(() => {
+    if (pathname !== "/") setIntroMode("skip");
+  }, [pathname]);
+
   const closeMenus = () => {
     setMenuOpen(false);
     setProductsOpen(false);
@@ -54,8 +60,13 @@ export default function SiteHeader() {
 
   return (
     <header ref={headerRef} className="site-header" data-tone="light">
-      <Link className="brand" href="/" aria-label="Medivue home">
-        <Image src="/brand_logo/logo-no-trademark-landscape.png" alt="Medivue" width={146} height={42} preload unoptimized />
+      <Link className="brand" href="/" aria-label="Medivue home" onClick={() => {
+          // The logo brings the intro back: scroll to the top and open the home page in its intro form.
+          window.scrollTo({ top: 0, behavior: "instant" });
+          setIntroMode("play");
+        }}>
+        <Image className="brand__full" src="/brand_logo/logo-no-trademark-landscape.png" alt="Medivue" width={146} height={42} preload unoptimized />
+        <Image className="brand__mark" src="/brand_logo/logo-only.png" alt="" width={64} height={64} unoptimized />
       </Link>
       <nav className={`site-nav ${menuOpen ? "is-open" : ""}`} aria-label="Main navigation">
         <Link href="/" aria-current={pathname === "/" ? "page" : undefined} onClick={closeMenus}>Home</Link>

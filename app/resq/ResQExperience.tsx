@@ -1,33 +1,19 @@
 "use client";
 
 import Image from "next/image";
-import continuousHandoff from "../../public/generated/continuous-handoff.webp";
 import { useEffect, useRef, useState } from "react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import ShaderBackground from "../components/ShaderBackground";
+import ClinicalThread from "../components/resq/ClinicalThread";
+import PlatformShowcase from "../components/resq/PlatformShowcase";
+import ScrollGradientReveal from "../components/ui/scroll-gradient-reveal";
 import SiteHeader from "../components/SiteHeader";
 import SiteFooter from "../components/SiteFooter";
 import { ArrowIcon as Arrow } from "../components/icons";
 import ContactForm from "../components/ContactForm";
 
 gsap.registerPlugin(ScrollTrigger);
-
-const FLOW = [
-  ["01", "Respond", "Start one secure case at the point of collapse."],
-  ["02", "Sense", "Capture multimodal physiological signals in one placement."],
-  ["03", "Assess", "Surface early risk indicators for faster triage decisions."],
-  ["04", "Alert", "Share the same case with EMS, ambulance, and hospital."],
-  ["05", "Handoff", "Continue the record—without starting over."],
-];
-
-const PLATFORM_STEPS = [
-  ["Screenshot_1788416178.png", "Ready at the scene", "Connect the device and begin one secure emergency case without setup friction."],
-  ["Screenshot_1788416544.png", "Signals in one view", "Follow acquisition quality and multimodal physiological signals as they are captured."],
-  ["Screenshot_1788416552.png", "Risk, made legible", "Bring urgent findings forward as triage support—never as an autonomous diagnosis."],
-  ["Screenshot_1788417436.png", "Alert with context", "Share the assessment, case location, and priority with the response network."],
-  ["Screenshot_1788417464.png", "One continuous record", "Preserve every signal, decision, and handoff from responder to hospital."],
-];
 
 const DEVICE_STEPS = [
   {
@@ -116,9 +102,39 @@ function DeviceViewerControls() {
   );
 }
 
+/** "The missing link": where the dark hero lands on desktop, and a regular section on phones. */
+function MissingLink() {
+  return (
+    <>
+      <div className="section-shell thesis__grid">
+        <div>
+          <p className="eyebrow">The missing link</p>
+        </div>
+        <div>
+          <h2>Emergency care should not restart at every door.</h2>
+          <p className="lead">
+            Today, valuable context can disappear between the scene, the ambulance,
+            and the emergency department. ResQ keeps the case moving with the patient.
+          </p>
+        </div>
+      </div>
+      <div className="continuity section-shell">
+        <div className="continuity-line"><span className="continuity-line__fill" /></div>
+        {JOURNEY_STEPS.map(([number, icon, title, text]) => (
+          <article key={number}>
+            <div className="continuity-icon"><JourneyIcon type={icon} /></div>
+            <span className="continuity__number">{number}</span>
+            <h3>{title}</h3>
+            <p>{text}</p>
+          </article>
+        ))}
+      </div>
+    </>
+  );
+}
+
 export default function ResQExperience() {
   const rootRef = useRef<HTMLDivElement>(null);
-  const [activePlatform, setActivePlatform] = useState(0);
   const [activeDevice, setActiveDevice] = useState(0);
 
   useEffect(() => {
@@ -138,39 +154,6 @@ export default function ResQExperience() {
               scrollTrigger: { trigger: element, start: "top 88%", once: true },
             },
           );
-        });
-
-        gsap.to(".continuity-line__fill", {
-          scaleX: 1,
-          ease: "none",
-          scrollTrigger: {
-            trigger: ".continuity",
-            start: "top 75%",
-            end: "bottom 45%",
-            scrub: 0.7,
-          },
-        });
-
-        gsap.timeline({
-          scrollTrigger: {
-            trigger: ".hero",
-            start: "42% top",
-            end: "bottom top",
-            scrub: 0.8,
-          },
-        })
-          .to(".hero__content", { y: -72, opacity: 0.24, ease: "none" }, 0)
-          .to(".hero-product", { yPercent: -13, scale: 0.91, opacity: 0.32, ease: "none" }, 0)
-          .to(".hero__proof", { y: -20, opacity: 0, ease: "none" }, 0);
-
-      });
-
-      gsap.utils.toArray<HTMLElement>(".platform-story__step").forEach((step, index) => {
-        ScrollTrigger.create({
-          trigger: step,
-          start: "top center",
-          end: "bottom center",
-          onToggle: (self) => self.isActive && setActivePlatform(index),
         });
       });
 
@@ -283,193 +266,68 @@ export default function ResQExperience() {
       <SiteHeader />
 
       <main>
-        <section className="hero" id="top">
-          <ShaderBackground className="hero__shader" />
-          <div className="hero__wash" aria-hidden="true" />
-          <div className="hero__inner">
-            <div className="hero__content">
-              <p className="eyebrow hero__eyebrow"><span /> ResQ · Connected rapid emergency assessment</p>
-              <h1>
-                Every signal<br />
-                <em>survives the handoff.</em>
-              </h1>
-              <div className="hero__lower">
-                <p className="hero__copy">
-                  Medivue turns the first assessment into one continuous emergency record—
-                  from authorized responder, to ambulance, to hospital.
-                </p>
-                <div className="hero__actions">
-                  <a className="button button--dark" href="#platform">Explore the system <Arrow /></a>
-                  <a className="text-link" href="#device">Meet the device <Arrow /></a>
-                </div>
-              </div>
+        <ScrollGradientReveal
+          className="rq-hero"
+          label="ResQ"
+          gradient={["#a6f3dc", "#44cdb9", "#17858f", "#0b4452"]}
+          afterColor="#061714"
+          scrollLength={4}
+          phoneScrollLength={3.4}
+          afterContent={
+            <div className="rq-after" id="why-pinned">
+              <MissingLink />
             </div>
-            <div className="hero-product" aria-label="Medivue connected device and application">
-              <div className="hero-product__glow" aria-hidden="true" />
-              <div className="hero-product__layer hero-product__phone">
+          }
+          background={
+            <>
+              <ShaderBackground className="rq-hero__shader" />
+              <div className="rq-hero__wash" aria-hidden="true" />
+            </>
+          }
+        >
+          <div className="rq-hero__inner" id="top">
+            <h1>
+              Every signal <em>survives the handoff.</em>
+            </h1>
+            <p className="rq-hero__copy">ResQ turns the first assessment into one continuous emergency record.</p>
+            <div className="rq-hero__actions">
+              <a className="button button--dark" href="#platform">Explore the system <Arrow direction="down" /></a>
+            </div>
+            <div className="rq-hero__visual">
+              <div className="rq-hero__item rq-hero__item--phone">
                 <Image
-                  src="/app_screenshots/Screenshot_1788416544.png"
-                  alt="Medivue live assessment application showing connected physiological signals"
-                  width={1080}
-                  height={2220}
-                  sizes="(max-width: 700px) 50vw, 250px"
-                  quality={75}
-                  preload
-                />
-              </div>
-              <div className="hero-product__layer hero-product__device-wrap">
-                <Image
-                  className="hero-product__device"
-                  src="/generated/device-phone-hero.webp"
-                  alt="Medivue multimodal sensing device attached to a smartphone"
-                  width={368}
-                  height={677}
-                  sizes="(max-width: 700px) 46vw, 230px"
-                  quality={75}
-                  preload
+                  src="/generated/resq/resq-app-phone.webp"
+                  alt="The ResQ app showing a connected device and an emergency assessment ready to start"
+                  width={1024}
+                  height={1536}
+                  sizes="(max-width: 900px) 44vw, 340px"
                   unoptimized
+                  preload
+                />
+              </div>
+              <div className="rq-hero__item rq-hero__item--device">
+                <Image
+                  src="/generated/resq/resq-device.webp"
+                  alt="The Medivue sensing device"
+                  width={1024}
+                  height={1536}
+                  sizes="(max-width: 900px) 44vw, 340px"
+                  unoptimized
+                  preload
                 />
               </div>
             </div>
           </div>
-          <div className="hero__proof" aria-label="Medivue workflow">
-            <span>Respond</span><i /><span>Sense</span><i /><span>Assess</span><i /><span>Alert</span><i /><span>Handoff</span>
-          </div>
-        </section>
+        </ScrollGradientReveal>
 
-        <section className="thesis" id="why">
-          <div className="section-shell thesis__grid">
-            <div data-reveal>
-              <p className="eyebrow">The missing link</p>
-              <p className="section-index">01 / 04</p>
-            </div>
-            <div data-reveal>
-              <h2>Emergency care should not restart at every door.</h2>
-              <p className="lead">
-                Today, valuable context can disappear between the scene, the ambulance,
-                and the emergency department. Medivue keeps the case moving with the patient.
-              </p>
-            </div>
-          </div>
-          <div className="continuity section-shell" data-reveal>
-            <div className="continuity-line"><span className="continuity-line__fill" /></div>
-            {JOURNEY_STEPS.map(([number, icon, title, text]) => (
-              <article key={number}>
-                <div className="continuity-icon"><JourneyIcon type={icon} /></div>
-                <span className="continuity__number">{number}</span>
-                <h3>{title}</h3>
-                <p>{text}</p>
-              </article>
-            ))}
-          </div>
-        </section>
+        <ClinicalThread />
 
-        <section className="platform" id="platform">
-          <div className="section-shell platform__header" data-reveal>
-            <div>
-              <p className="eyebrow eyebrow--light">The Medivue platform</p>
-              <p className="section-index">02 / 04</p>
-            </div>
-            <h2>One calm interface for the minutes that are not.</h2>
-          </div>
-
-          <div className="platform-story section-shell">
-            <div className="platform-story__sticky">
-              <div className="platform-glass">
-                <div className="platform-glass__visual">
-                  <div className="platform-glass__status"><span /> App view</div>
-                  <div className="platform-phone-stack">
-                    {PLATFORM_STEPS.map(([file, title], index) => (
-                      <div
-                        className={`platform-phone ${activePlatform === index ? "is-active" : ""}`}
-                        key={file}
-                        aria-hidden={activePlatform !== index}
-                      >
-                        <Image
-                          src={`/app_screenshots/${file}`}
-                          alt={`Medivue app — ${title}`}
-                          width={1080}
-                          height={2220}
-                          sizes="(max-width: 900px) 72vw, 290px"
-                          quality={75}
-                        />
-                      </div>
-                    ))}
-                  </div>
-                </div>
-
-                <div className="platform-glass__copy" aria-live="polite">
-                  <div className="platform-focus-line" aria-hidden="true" />
-                  <div
-                    className="platform-glass__copy-list"
-                    style={{ transform: `translate3d(0, ${-activePlatform * 152}px, 0)` }}
-                  >
-                    {PLATFORM_STEPS.map(([, title, description], index) => (
-                      <article className={activePlatform === index ? "is-active" : ""} key={title}>
-                        <span>{String(index + 1).padStart(2, "0")}</span>
-                        <div>
-                          <h3>{title}</h3>
-                          <p>{description}</p>
-                        </div>
-                      </article>
-                    ))}
-                  </div>
-                </div>
-
-                <div className="platform-glass__progress" aria-hidden="true">
-                  <span style={{ transform: `scaleY(${(activePlatform + 1) / PLATFORM_STEPS.length})` }} />
-                </div>
-              </div>
-            </div>
-
-            <div className="platform-story__track" aria-hidden="true">
-              {PLATFORM_STEPS.map(([, title]) => <div className="platform-story__step" key={title} />)}
-            </div>
-          </div>
-
-          <div className="platform-mobile-rail" tabIndex={0} aria-label="Scrollable Medivue product views">
-            {PLATFORM_STEPS.map(([file, title, description], index) => (
-              <article key={file}>
-                <span>{String(index + 1).padStart(2, "0")}</span>
-                <div className="platform-mobile-phone">
-                  <Image src={`/app_screenshots/${file}`} alt={`Medivue app — ${title}`} width={1080} height={2220} sizes="78vw" quality={75} />
-                </div>
-                <h3>{title}</h3>
-                <p>{description}</p>
-              </article>
-            ))}
-          </div>
-        </section>
-
-        <section className="workflow">
-          <div className="section-shell">
-            <div className="workflow__intro" data-reveal>
-              <p className="eyebrow">A single clinical thread</p>
-              <h2>Sense. Assess.<br />Alert. Handoff.</h2>
-              <p>Medivue supports triage and coordination. It does not replace clinical judgment or present autonomous diagnoses.</p>
-            </div>
-            <div className="workflow__list">
-              {FLOW.map(([number, title, description]) => (
-                <article key={number} data-reveal>
-                  <span>{number}</span>
-                  <h3>{title}</h3>
-                  <p>{description}</p>
-                  <i aria-hidden="true"><Arrow /></i>
-                </article>
-              ))}
-            </div>
-            <figure className="workflow__media" data-reveal>
-              <Image src={continuousHandoff} alt="A doctor handing the standalone Medivue device to a paramedic while holding a phone displaying the Medivue app, with a patient on a stretcher in the background" width={1536} height={1024} sizes="(max-width: 700px) 100vw, 1320px" quality={75} />
-              <figcaption>Same patient. Same record. A better-prepared receiving team.</figcaption>
-            </figure>
-          </div>
-        </section>
+        <PlatformShowcase />
 
         <section className="device-stage" id="device">
           <div className="section-shell device-stage__header" data-reveal>
             <div>
               <p className="eyebrow">The Medivue device</p>
-              <p className="section-index">03 / 04</p>
             </div>
             <div>
               <h2>Multiple signals.<br />One placement.</h2>
@@ -557,24 +415,6 @@ export default function ResQExperience() {
                 </div>
               </article>
             ))}
-          </div>
-        </section>
-
-        <section className="partners" id="partners">
-          <div className="section-shell partners__grid">
-            <div data-reveal>
-              <p className="eyebrow">Built through collaboration</p>
-              <p className="section-index">04 / 04</p>
-            </div>
-            <div data-reveal>
-              <h2>Connected care takes a connected ecosystem.</h2>
-              <p className="lead">We work alongside healthcare and technology partners to make emergency information more continuous, usable, and timely.</p>
-              <div className="partner-logos">
-                <Image src="/partners_logo/nova_logo.png?v=20260903" alt="NOVA" width={180} height={68} unoptimized />
-                <Image src="/partners_logo/bit_logo.png" alt="Beijing Institute of Technology" width={180} height={68} />
-                <Image src="/partners_logo/equiralife_logo.png" alt="Equiralife" width={180} height={68} />
-              </div>
-            </div>
           </div>
         </section>
 

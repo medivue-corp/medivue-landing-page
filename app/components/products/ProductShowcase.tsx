@@ -4,7 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { ArrowIcon } from "../icons";
-import ShaderBackground from "../ShaderBackground";
+import { CarouselNav, useSnapCarousel } from "../ui/carousel";
 import { NOVA, RESQ, STEADY } from "../../lib/products";
 
 type Item = {
@@ -29,7 +29,7 @@ const ITEMS: Item[] = [
       ["Captures", "Multimodal vital signals"],
       ["Keeps", "One continuous record"],
     ],
-    image: { src: "/generated/resq.webp", width: 1536, height: 1024 },
+    image: { src: "/generated/resq/resq.webp", width: 1536, height: 1024 },
     cta: { label: "Discover ResQ", href: RESQ.href },
   },
   {
@@ -60,6 +60,8 @@ export default function ProductShowcase() {
   const current = useRef(0);
   const [active, setActive] = useState(0);
   const [moved, setMoved] = useState(0);
+  const stageRef = useRef<HTMLDivElement>(null);
+  const phone = useSnapCarousel(stageRef);
 
   useEffect(() => {
     const host = hostRef.current!;
@@ -108,12 +110,6 @@ export default function ProductShowcase() {
     >
       <div className="showcase__blend" aria-hidden="true" />
       <div className="showcase__frame">
-      <ShaderBackground className="showcase__shader" />
-      <div className="showcase__wash" aria-hidden="true" />
-      {ITEMS.map((item, i) => (
-        <div className="showcase__tint" data-tint={item.id} data-on={active === i} aria-hidden="true" key={item.id} />
-      ))}
-
       <div className="section-shell showcase__inner">
         <div className="showcase__heading">
           <p className="eyebrow">Our products</p>
@@ -122,7 +118,7 @@ export default function ProductShowcase() {
           </h2>
         </div>
 
-        <div className="showcase__stage">
+        <div className="showcase__stage snap-row" ref={stageRef}>
           {ITEMS.map((item, i) => {
             const isActive = active === i;
             return (
@@ -166,6 +162,7 @@ export default function ProductShowcase() {
             );
           })}
         </div>
+        <CarouselNav count={ITEMS.length} index={phone.index} onSelect={phone.goTo} label="Our products" />
       </div>
       </div>
     </section>
