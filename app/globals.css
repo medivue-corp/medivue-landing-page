@@ -1160,3 +1160,19 @@ html[data-intro="skip"] .signal-hero__belief > p { animation-delay: .4s; }
 @media (prefers-reduced-motion: reduce) { .usage__frame { overflow-x: auto; -webkit-mask-image: none; mask-image: none; } .usage__track { animation: none; } }
 .usage__patent { margin: clamp(26px, 3vw, 40px) auto 0; width: fit-content; max-width: calc(100% - 40px); padding: 10px 18px; display: flex; align-items: center; gap: 10px; border: 1px solid rgba(255, 255, 255, .85); border-radius: 999px; background: rgba(255, 255, 255, .6); box-shadow: 0 8px 24px rgba(14, 52, 37, .07); color: #35433d; font-size: 14px; font-weight: 500; line-height: 1.4; backdrop-filter: blur(14px); }
 .usage__patent svg { width: 20px; height: 20px; flex: none; color: var(--teal); }
+
+/* Page transitions: each page fades in, and its opening text rises into place a beat later. Opacity and `translate`
+   only, so nothing here interferes with the transforms the scroll effects set on the same elements. */
+@keyframes page-in { from { opacity: 0; } }
+@keyframes text-in { from { opacity: 0; translate: 0 22px; } }
+@media (prefers-reduced-motion: no-preference) {
+  .page-enter { animation: page-in 480ms ease-out; }
+  /* The home page plays its own intro on a first visit. */
+  html[data-intro="play"] .page-enter { animation: none; }
+
+  .about-hero__inner h1, .rq-hero h1, html[data-intro="skip"] .signal-hero__belief h1 { animation: text-in 900ms var(--ease-out) 120ms backwards; }
+  .about-hero__copy, .rq-hero__copy, html[data-intro="skip"] .signal-hero__belief p { animation: text-in 900ms var(--ease-out) 260ms backwards; }
+  .rq-hero .button, html[data-intro="skip"] .signal-hero__cta { animation: text-in 900ms var(--ease-out) 400ms backwards; }
+  .rq-hero__item { animation: text-in 1000ms var(--ease-out) 380ms backwards; }
+  .contact-page__section .eyebrow, .contact-page__section h2 { animation: text-in 900ms var(--ease-out) 140ms backwards; }
+}
