@@ -65,6 +65,7 @@ export default function TeamShowcase({ members }: { members: Founder[] }) {
                 {member.href ? (
                   <a className="tsh__link" href={member.href} target="_blank" rel="noopener noreferrer">
                     {member.name}
+                    <span className="tsh__arrow" aria-hidden="true">↗</span>
                     <span className="sr-only"> (opens in a new tab)</span>
                   </a>
                 ) : (

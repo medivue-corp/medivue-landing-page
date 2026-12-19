@@ -9,8 +9,8 @@ const SHOTS = [
 ] as const;
 
 /**
- * "ResQ in use": an endless strip of photographs that drifts sideways on its own. The set is laid out twice and the
- * strip slides by exactly one set, so the loop has no seam (the CSS is `.usage__track` in globals.css).
+ * "ResQ in use": an endless strip of photographs that drifts sideways on its own. The set is laid out three times (enough to
+ * cover very wide screens) and the strip slides by exactly one set, so the loop has no seam (the CSS is `.usage__track` in globals.css).
  */
 export default function UsageShowcase() {
   return (
@@ -23,10 +23,10 @@ export default function UsageShowcase() {
 
       <div className="usage__frame" data-reveal>
         <div className="usage__track">
-          {[0, 1].map((copy) =>
+          {[0, 1, 2].map((copy) =>
             SHOTS.map((shot) => (
-              <figure className="usage__card" key={`${copy}-${shot.src}`} aria-hidden={copy === 1}>
-                <Image src={shot.src} alt={copy === 0 ? shot.alt : ""} width={1400} height={788} sizes="(max-width: 900px) 70vw, 520px" unoptimized draggable={false} />
+              <figure className="usage__card" key={`${copy}-${shot.src}`} aria-hidden={copy > 0}>
+                <Image src={shot.src} alt={copy === 0 ? shot.alt : ""} width={1400} height={788} sizes="(max-width: 900px) 70vw, 520px" unoptimized loading="eager" draggable={false} />
               </figure>
             )),
           )}
