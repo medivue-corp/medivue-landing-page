@@ -29,9 +29,26 @@ export default function ContactForm() {
         <input id="contact-company" name="company" type="text" tabIndex={-1} autoComplete="off" />
       </div>
       <div className="contact-form__footer">
-        <p aria-live="polite" data-status={state.status}>
-          {state.message || <a href="mailto:medivuecorporation@163.com">medivuecorporation@163.com</a>}
-        </p>
+        <div className="contact-form__info">
+          <p className="contact-form__status" aria-live="polite" data-status={state.status}>{state.message}</p>
+          <ul className="contact-form__links">
+            <li>
+              <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round">
+                <rect x="3" y="5" width="18" height="14" rx="3" />
+                <path d="m4 7.5 8 5.5 8-5.5" />
+              </svg>
+              <a href="mailto:medivuecorporation@163.com">medivuecorporation@163.com</a>
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round">
+                <rect x="3.5" y="3.5" width="17" height="17" rx="5" />
+                <circle cx="12" cy="12" r="4" />
+                <circle cx="17" cy="7" r=".6" fill="currentColor" />
+              </svg>
+              <a href="https://www.instagram.com/medivueforall/" target="_blank" rel="noopener noreferrer">@medivueforall</a>
+            </li>
+          </ul>
+        </div>
         <button className="button button--dark" type="submit" disabled={pending}>
           {pending ? "Sending…" : <>Send message <span aria-hidden="true">→</span></>}
         </button>
