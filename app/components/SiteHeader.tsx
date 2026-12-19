@@ -49,10 +49,15 @@ export default function SiteHeader() {
       if (!queued) queued = requestAnimationFrame(update);
     };
     update();
+    // The page behind sets its own tone flags in effects that run after this one, so read it again once it has.
+    const settle = requestAnimationFrame(update);
+    const settleLate = window.setTimeout(update, 350);
     window.addEventListener("scroll", request, { passive: true });
     window.addEventListener("resize", request);
     return () => {
       cancelAnimationFrame(queued);
+      cancelAnimationFrame(settle);
+      window.clearTimeout(settleLate);
       window.removeEventListener("scroll", request);
       window.removeEventListener("resize", request);
     };

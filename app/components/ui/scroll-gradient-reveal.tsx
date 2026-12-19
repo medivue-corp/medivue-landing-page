@@ -383,7 +383,7 @@ export function ScrollGradientReveal({
         className="sgr__track"
         style={{ "--sgr-length": Math.max(1.5, scrollLength), "--sgr-length-phone": Math.max(1.5, phoneScrollLength ?? scrollLength) } as CSSProperties}
       >
-        <div ref={stageRef} className="sgr__stage">
+        <div ref={stageRef} className="sgr__stage" data-tone-dark={holdTone ? String(holdTone === "dark") : invertTone ? "true" : undefined}>
           <div className="sgr__background">{background}</div>
           <canvas ref={canvasRef} aria-hidden="true" className="sgr__canvas" style={{ display: noGL ? "none" : "block" }} />
           {/* Fallback without WebGL: a plain fade to the finished colour. */}
