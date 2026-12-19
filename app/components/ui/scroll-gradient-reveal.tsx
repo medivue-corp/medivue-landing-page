@@ -40,6 +40,13 @@ export interface ScrollGradientRevealProps {
   smoothness?: number;
   /** Drawn under the hill (for example a shader or a photo). */
   background?: ReactNode;
+  /** Pin the header's tone for the whole section, for a reveal that stays dark (or light) throughout. */
+  holdTone?: "dark" | "light";
+  /**
+   * Set when the section goes from dark to light instead of light to dark: `data-tone-dark` (which the header reads)
+   * is then true at the start and flips to false as the page turns light.
+   */
+  invertTone?: boolean;
   /** Pinned content, drawn over the hill. It fades out as the page turns dark. */
   children?: ReactNode;
   /** Content that fades in once the reveal is complete, on the finished colour. */
@@ -216,6 +223,8 @@ export function ScrollGradientReveal({
   softness = 0.38,
   grain = 4,
   smoothness = 0.12,
+  invertTone = false,
+  holdTone,
   background,
   children,
   afterContent,
@@ -233,10 +242,10 @@ export function ScrollGradientReveal({
   const colorKey = colorList.join("|");
 
   // Everything the frame loop reads, refreshed after every render.
-  const settingsRef = useRef({ colorKey, colorList, waveHeight, waveWidth, wavePosition, softness, grain, smoothness });
+  const settingsRef = useRef({ colorKey, colorList, waveHeight, waveWidth, wavePosition, softness, grain, smoothness, invertTone, holdTone });
   const redrawRef = useRef<(() => void) | null>(null);
   useEffect(() => {
-    settingsRef.current = { colorKey, colorList, waveHeight, waveWidth, wavePosition, softness, grain, smoothness };
+    settingsRef.current = { colorKey, colorList, waveHeight, waveWidth, wavePosition, softness, grain, smoothness, invertTone, holdTone };
     if (redrawRef.current) redrawRef.current();
   });
 
@@ -265,7 +274,9 @@ export function ScrollGradientReveal({
       const inn = smooth(0.6, 0.92, reveal);
       stage.style.setProperty("--out", out.toFixed(4));
       stage.style.setProperty("--in", inn.toFixed(4));
-      stage.dataset.toneDark = String(tone > 0.5);
+      // Running dark to light, the peak of the hill reaches the header early, so the flip comes earlier too.
+      const held = settingsRef.current.holdTone;
+      stage.dataset.toneDark = held ? String(held === "dark") : String(settingsRef.current.invertTone ? reveal < 0.4 : tone > 0.5);
       stage.dataset.after = String(inn > 0.5);
       if (fadeRef.current) fadeRef.current.style.opacity = String(gl ? 0 : reveal);
     };

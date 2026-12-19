@@ -9,6 +9,7 @@ export default function SiteFooter() {
         <p>The Future in You.</p>
         <div>
           <Link href="/resq">ResQ</Link>
+          <Link href="/nova">NOVA</Link>
           <Link href="/about">About us</Link>
           <Link href="/contact">Contact</Link>
           <span>© 2026 Medivue</span>

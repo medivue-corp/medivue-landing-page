@@ -12,6 +12,7 @@ import { setIntroMode } from "../lib/intro";
 const CONTACT_TARGETS: Record<string, string> = {
   "/": "#contact",
   "/resq": "#contact",
+  "/nova": "#contact",
  
   "/contact": "#contact",
 };
@@ -34,6 +35,7 @@ export default function SiteHeader() {
   const headerRef = useRef<HTMLElement>(null);
   const [menuOpen, setMenuOpen] = useState(false);
   const [productsOpen, setProductsOpen] = useState(false);
+  const [novaOpen, setNovaOpen] = useState(false);
   const pathname = usePathname();
 
   useEffect(() => {
@@ -61,9 +63,14 @@ export default function SiteHeader() {
     if (pathname !== "/") setIntroMode("skip");
   }, [pathname]);
 
+  // Closing the Products menu also folds the NOVA list back up.
+  const closeProducts = () => {
+    setProductsOpen(false);
+    setNovaOpen(false);
+  };
   const closeMenus = () => {
     setMenuOpen(false);
-    setProductsOpen(false);
+    closeProducts();
   };
 
   return (
@@ -82,11 +89,11 @@ export default function SiteHeader() {
         <div
           className={`nav-dropdown ${productsOpen ? "is-open" : ""}`}
           onMouseEnter={() => setProductsOpen(true)}
-          onMouseLeave={() => setProductsOpen(false)}
+          onMouseLeave={closeProducts}
           onBlur={(event) => {
-            if (!event.currentTarget.contains(event.relatedTarget)) setProductsOpen(false);
+            if (!event.currentTarget.contains(event.relatedTarget)) closeProducts();
           }}
-          onKeyDown={(event) => event.key === "Escape" && setProductsOpen(false)}
+          onKeyDown={(event) => event.key === "Escape" && closeProducts()}
         >
           <button
             className="nav-dropdown__trigger"
@@ -94,8 +101,8 @@ export default function SiteHeader() {
             aria-expanded={productsOpen}
             aria-haspopup="true"
             aria-controls="nav-products"
-            aria-current={pathname.startsWith("/resq") ? "page" : undefined}
-            onClick={() => setProductsOpen((value) => !value)}
+            aria-current={pathname.startsWith("/resq") || pathname.startsWith("/nova") ? "page" : undefined}
+            onClick={() => (productsOpen ? closeProducts() : setProductsOpen(true))}
           >
             Products <ChevronIcon />
           </button>
@@ -105,15 +112,35 @@ export default function SiteHeader() {
               <span>{RESQ.summary}</span>
               <ArrowIcon />
             </Link>
-            <div className="nav-dropdown__group">
-              <p className="nav-dropdown__label">{NOVA.name} <small>{NOVA.fullName}</small></p>
-              {NOVA_PRODUCTS.map((product) => (
-                <div className="nav-dropdown__item is-soon" key={product.name} aria-disabled="true">
-                  <strong>{product.name}</strong>
-                  <span>{product.summary}</span>
-                  <em>Coming soon</em>
+            <div className="nav-dropdown__group nav-acc" data-open={novaOpen}>
+              <div className="nav-acc__head">
+                <Link className="nav-dropdown__item nav-acc__link" href={NOVA.href} onClick={closeMenus} aria-current={pathname.startsWith("/nova") ? "page" : undefined}>
+                  <strong>{NOVA.name}</strong>
+                  <span>{NOVA.fullName}</span>
+                  <ArrowIcon />
+                </Link>
+                <button
+                  className="nav-acc__toggle"
+                  type="button"
+                  aria-expanded={novaOpen}
+                  aria-controls="nav-nova"
+                  aria-label={novaOpen ? "Hide NOVA products" : "Show NOVA products"}
+                  onClick={() => setNovaOpen((value) => !value)}
+                >
+                  <ChevronIcon />
+                </button>
+              </div>
+              <div className="nav-acc__body" id="nav-nova" inert={!novaOpen}>
+                <div>
+                  {NOVA_PRODUCTS.map((product) => (
+                    <div className="nav-dropdown__item is-soon" key={product.name} aria-disabled="true">
+                      <strong>{product.name}</strong>
+                      <span>{product.summary}</span>
+                      <em>Coming soon</em>
+                    </div>
+                  ))}
                 </div>
-              ))}
+              </div>
             </div>
           </div>
         </div>

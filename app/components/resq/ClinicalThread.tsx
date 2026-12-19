@@ -12,7 +12,7 @@ const STEPS = [
 ] as const;
 
 /** One small animated icon per step. The motion is CSS (see .step-icon in globals.css). */
-function StepIcon({ type }: { type: string }) {
+export function StepIcon({ type }: { type: string }) {
   return (
     <svg className={`step-icon step-icon--${type}`} viewBox="0 0 48 48" aria-hidden="true">
       {type === "Sense" && (

@@ -38,11 +38,7 @@ const ITEMS: Item[] = [
     tag: NOVA.name,
     lead: STEADY.summary,
     detail: STEADY.detail,
-    facts: [
-      ["Built for", "Older adults"],
-      ["Predicts", "The critical time of a fall"],
-      ["Includes", "An app and a wearable band"],
-    ],
+    facts: STEADY.facts ?? [],
     image: { src: "/generated/nova-steady.webp", width: 1536, height: 1024 },
     cta: { label: "Coming soon" },
   },
