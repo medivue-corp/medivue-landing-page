@@ -44,11 +44,14 @@ export default function NovaPillars() {
     const update = () => {
       if (window.innerWidth < 900) {
         section.style.opacity = "";
+        section.style.pointerEvents = "";
         return;
       }
       const rect = hero.getBoundingClientRect();
       const progress = clamp(-rect.top / Math.max(1, rect.height - window.innerHeight));
       section.style.opacity = clamp((progress - 0.3) / 0.25).toFixed(3);
+      // While it is still invisible it sits over the bottom of the hero; it must not swallow clicks meant for the button.
+      section.style.pointerEvents = progress < 0.3 ? "none" : "";
     };
     update();
     window.addEventListener("scroll", update, { passive: true });
