@@ -29,7 +29,8 @@ export default function WhoWeAreSection() {
       return;
     }
 
-    const apply = (p: number) => {
+    // `lift` raises the first line while the section is still scrolling in, closing the gap to the section above.
+    const apply = (p: number, lift: number) => {
       trace.style.strokeDashoffset = (1 - clamp(p / 0.95)).toFixed(4);
 
       scenes.forEach((scene, i) => {
@@ -38,7 +39,8 @@ export default function WhoWeAreSection() {
         const fadeIn = i === 0 ? 1 : smooth(clamp(s / 0.3));
         const fadeOut = i < scenes.length - 1 ? 1 - smooth(clamp((s - 0.75) / 0.25)) : 1;
         scene.style.opacity = (fadeIn * fadeOut).toFixed(3);
-        scene.style.transform = `translateY(${((1 - fadeIn) * 36 - (1 - fadeOut) * 36).toFixed(1)}px)`;
+        const rise = i === 0 ? lift : 0;
+        scene.style.transform = `translateY(${((1 - fadeIn) * 36 - (1 - fadeOut) * 36 - rise).toFixed(1)}px)`;
         scene.style.visibility = fadeIn * fadeOut > 0.001 ? "visible" : "hidden";
       });
     };
@@ -47,7 +49,8 @@ export default function WhoWeAreSection() {
     const update = () => {
       queued = 0;
       const bounds = host.getBoundingClientRect();
-      apply(clamp(-bounds.top / Math.max(1, bounds.height - window.innerHeight), 0, 0.9999));
+      const p = clamp(-bounds.top / Math.max(1, bounds.height - window.innerHeight), 0, 0.9999);
+      apply(p, clamp(bounds.top, 0, window.innerHeight * 0.5) * 0.35);
     };
     const request = () => {
       if (!queued) queued = requestAnimationFrame(update);

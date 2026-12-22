@@ -640,6 +640,7 @@ img { max-width: 100%; }
 .workflow--dark.workflow--what .workflow__frame::before { display: none; }
 @media (max-width: 899px), (prefers-reduced-motion: reduce) {
   .workflow--what .workflow__track { height: auto; }
+  .workflow--dark.workflow--what .workflow__frame { padding-bottom: 16px; }
 }
 
 /* Animated step icons: each one loops quietly, in the spirit of what its step does. */
@@ -930,7 +931,7 @@ html[data-intro="skip"] .signal-hero__belief > p { animation-delay: .4s; }
 }
 
 /* ───────── Who we are: told one line at a time as you scroll, over a glowing horizon ───────── */
-.who { position: relative; margin-top: -1px; height: 280svh; background: var(--dark); color: var(--white); }
+.who { position: relative; margin-top: -12svh; height: 280svh; background: var(--dark); color: var(--white); }
 .who__frame {
   position: sticky; top: 0; height: 100svh; display: grid; overflow: hidden; isolation: isolate;
   background: linear-gradient(180deg, #07120f 0%, #08171b 26%, #0d3040 52%, #14586a 76%, #1d7f88 100%);
@@ -966,8 +967,8 @@ html[data-intro="skip"] .signal-hero__belief > p { animation-delay: .4s; }
 
 /* Phones and reduced motion: no pinning, every scene shown in its final state, one under the other. */
 @media (max-width: 899px), (prefers-reduced-motion: reduce) {
-  .who { height: auto; }
-  .who__frame { position: relative; height: auto; padding: 100px 0 64px; }
+  .who { height: auto; margin-top: -1px; }
+  .who__frame { position: relative; height: auto; padding: 56px 0 64px; }
   .who__stage { display: grid; gap: 56px; padding: 0; }
   .who__scene { grid-area: auto; }
   .who__trace { position: static; margin-top: 56px; }
