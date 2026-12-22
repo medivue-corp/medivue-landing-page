@@ -140,7 +140,7 @@ export default function SignalHero() {
           <div className="signal-hero__shade" aria-hidden="true" />
           <div className="signal-hero__belief">
             <h1>
-              <span>The future of healthcare</span> <span>begins with just one touch.</span>
+              <span>Intelligent care for the</span> <span>moments that matter.</span>
             </h1>
             <p>Human-centric technology and innovations.</p>
             <Link className="button button--light signal-hero__cta" href="/#contact">Start a conversation <ArrowIcon /></Link>
