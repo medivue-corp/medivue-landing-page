@@ -34,7 +34,8 @@ export default function WhoWeAreSection() {
 
       scenes.forEach((scene, i) => {
         const s = p * scenes.length - i;
-        const fadeIn = smooth(clamp(s / 0.3));
+        // The first line is already there as the section scrolls in, so no blank screen follows "What we do".
+        const fadeIn = i === 0 ? 1 : smooth(clamp(s / 0.3));
         const fadeOut = i < scenes.length - 1 ? 1 - smooth(clamp((s - 0.75) / 0.25)) : 1;
         scene.style.opacity = (fadeIn * fadeOut).toFixed(3);
         scene.style.transform = `translateY(${((1 - fadeIn) * 36 - (1 - fadeOut) * 36).toFixed(1)}px)`;

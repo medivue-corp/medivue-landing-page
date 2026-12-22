@@ -16,9 +16,10 @@ const LEAVE_SPAN = 0.16;
  * Deals the `[data-card]` elements of a pinned `.workflow` section in as you scroll: each card rises from a lower
  * corner nearly edge on, curled like a sheet of paper, then untwists and settles flat as the next one lands; a light
  * behind them (`[data-glow]`) grows with every card, and near the end everything lifts away again.
+ * With `leave: false` they stay put and scroll away with the section, so the next one follows with no empty stretch.
  * On phones and with reduced motion nothing is pinned and the cards simply sit in a grid.
  */
-export function useCardDeal(hostRef: RefObject<HTMLDivElement | null>) {
+export function useCardDeal(hostRef: RefObject<HTMLDivElement | null>, { leave = true } = {}) {
   useEffect(() => {
     const host = hostRef.current!;
     const cards = Array.from(host.querySelectorAll<HTMLElement>("[data-card]"));
@@ -34,7 +35,7 @@ export function useCardDeal(hostRef: RefObject<HTMLDivElement | null>) {
         const u = clamp((p - LAND_START - i * LAND_STEP) / LAND_SPAN);
         const settled = 1 - (1 - u) ** 3;
         const rise = 1 - settled;
-        const v = smooth(clamp((p - LEAVE_START - i * LEAVE_STEP) / LEAVE_SPAN));
+        const v = leave ? smooth(clamp((p - LEAVE_START - i * LEAVE_STEP) / LEAVE_SPAN)) : 0;
         const side = i % 2 === 0 ? -1 : 1;
         landed += settled;
         leaving += v;
@@ -73,6 +74,6 @@ export function useCardDeal(hostRef: RefObject<HTMLDivElement | null>) {
       window.removeEventListener("scroll", request);
       window.removeEventListener("resize", request);
     };
-  }, [hostRef]);
+  }, [hostRef, leave]);
 
 }

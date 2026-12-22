@@ -467,9 +467,9 @@ img { max-width: 100%; }
   .continuity-icon { position: absolute; top: 0; left: 0; }
   .continuity__number { margin-top: 0; padding-top: 4px; }
   .continuity h3 { margin-top: 10px; }
-  .footer__inner { grid-template-columns: 1fr; gap: 28px; text-align: center; }
+  .footer__inner { grid-template-columns: 1fr; justify-items: center; gap: 28px; text-align: center; }
   .footer p { margin: 0; }
-  .footer div > div { justify-content: center; }
+  .footer div > div { flex-wrap: wrap; justify-content: center; gap: 14px 22px; }
   .contact-form { grid-template-columns: 1fr; gap: 18px; border-radius: 22px; }
   .contact-form__field--message { grid-column: auto; }
   .contact-form__footer { grid-column: auto; align-items: stretch; flex-direction: column; }
@@ -633,6 +633,14 @@ img { max-width: 100%; }
 .workflow--dark .workflow__card h3 { color: var(--white); }
 .workflow--dark .workflow__card p { color: #b9c6c0; }
 .workflow--dark .workflow__card .workflow__label { min-height: 0; margin: 0 0 10px; color: #74ca93; font-size: 12px; font-weight: 650; letter-spacing: .14em; text-transform: uppercase; }
+/* "What we do" on the home page: the same cards on a plain dark background. */
+.workflow--what .workflow__track { height: 250svh; }
+.workflow--what .workflow__grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.workflow--dark.workflow--what .workflow__frame { background: var(--dark); }
+.workflow--dark.workflow--what .workflow__frame::before { display: none; }
+@media (max-width: 899px), (prefers-reduced-motion: reduce) {
+  .workflow--what .workflow__track { height: auto; }
+}
 
 /* Animated step icons: each one loops quietly, in the spirit of what its step does. */
 .step-icon { width: 34px; height: 34px; overflow: visible; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }

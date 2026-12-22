@@ -2,6 +2,7 @@ import AboutAnimations from "./components/AboutAnimations";
 import ContactForm from "./components/ContactForm";
 import SignalHero from "./components/hero/SignalHero";
 import WhoWeAreSection from "./components/who-we-are/WhoWeAreSection";
+import WhatWeDoSection from "./components/what-we-do/WhatWeDoSection";
 import SiteFooter from "./components/SiteFooter";
 import SiteHeader from "./components/SiteHeader";
 import ShaderBackground from "./components/ShaderBackground";
@@ -14,6 +15,8 @@ export default function HomePage() {
       <SiteHeader />
       <main>
         <SignalHero />
+
+        <WhatWeDoSection />
 
         <WhoWeAreSection />
 
