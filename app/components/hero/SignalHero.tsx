@@ -122,7 +122,7 @@ export default function SignalHero() {
               </span>
               vue
             </span>
-            <em>The Future in You.</em>
+            <em>Protecting life at every critical moment.</em>
           </p>
         </div>
 

@@ -6,7 +6,7 @@ export default function SiteFooter() {
     <footer className="footer">
       <div className="section-shell footer__inner">
         <Image src="/brand_logo/logo-no-trademark-landscape.png" alt="Medivue" width={104} height={30} unoptimized />
-        <p>The Future in You.</p>
+        <p>Protecting life at every critical moment.</p>
         <div>
           <Link href="/resq">ResQ</Link>
           <Link href="/nova">NOVA</Link>

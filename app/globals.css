@@ -423,11 +423,12 @@ img { max-width: 100%; }
 .contact-form__footer .button { flex: 0 0 auto; cursor: pointer; }
 
 .footer { padding: 46px 0; background: var(--dark); color: #a2ada7; }
-.footer__inner { display: grid; grid-template-columns: 1fr 1fr 1fr; align-items: center; font-size: 12px; }
+.footer__inner { display: grid; grid-template-columns: auto 1fr auto; gap: 24px; align-items: center; font-size: 12px; }
 .footer img { width: auto; height: 30px; filter: brightness(0) invert(1); opacity: .72; }
 .footer p { text-align: center; }
 .footer div > div { display: flex; justify-content: flex-end; gap: 30px; }
 .footer a { color: white; }
+.footer div > div > * { white-space: nowrap; }
 
 .about-page [data-reveal],
 .about-page [data-reveal-card],
@@ -797,7 +798,7 @@ img { max-width: 100%; }
 
 
 /* ───────── Home hero ─────────
-   Intro form (data-intro="play" on <html>): "Medivue. The Future in You." and a pinned scroll that opens the dot of the "i"
+   Intro form (data-intro="play" on <html>): "Medivue. Protecting life at every critical moment." and a pinned scroll that opens the dot of the "i"
    onto the photograph. Plain form (data-intro="skip"): just the photograph and the lettering. See lib/intro.ts. */
 .signal-hero { position: relative; height: 270svh; background: var(--dark); }
 .signal-hero__frame {
@@ -854,6 +855,7 @@ img { max-width: 100%; }
 }
 .signal-hero__title em {
   display: block;
+  text-wrap: balance;
   margin-top: .12em;
   padding: 0 .06em .12em;
   font-size: clamp(19px, 3vw, 44px);

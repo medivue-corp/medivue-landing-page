@@ -11,9 +11,9 @@ const poppins = Poppins({
 });
 
 export const metadata: Metadata = {
-  title: "Medivue — The Future in You",
+  title: "Medivue — Protecting life at every critical moment",
   description:
-    "Medivue. The Future in You. We believe the future of healthcare begins within every human being, and technology is the bridge that helps us discover, understand, and unlock it. Products: ResQ and NOVA.",
+    "Medivue. Protecting life at every critical moment. We believe the future of healthcare begins within every human being, and technology is the bridge that helps us discover, understand, and unlock it. Products: ResQ and NOVA.",
 };
 
 export default async function RootLayout({ children }: LayoutProps<"/">) {

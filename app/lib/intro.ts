@@ -1,5 +1,5 @@
 /**
- * Whether the home page plays its scroll intro ("Medivue. The Future in You." opening onto the photograph).
+ * Whether the home page plays its scroll intro ("Medivue. Protecting life at every critical moment." opening onto the photograph).
  * The state lives on <html data-intro="play|skip">. The server sets it from a session cookie, so the first paint is right:
  * it plays on the first visit of a browser session, and again when the logo is clicked.
  */
